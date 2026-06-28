@@ -1,6 +1,8 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from routes.stock import router as stock_router
+
 app = FastAPI()
 
 app.add_middleware(
@@ -11,12 +13,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-
-@app.get("/stock/{ticker}")
-def get_stock(ticker: str):
-    return {
-        "ticker": ticker.upper(),
-        "price": 248.32,
-        "marketCap": "231B",
-        "peRatio": 27.3
-    }
+app.include_router(
+    stock_router,
+    prefix="/stock",
+    tags=["Stock"],
+)

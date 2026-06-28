@@ -6,17 +6,17 @@ function Dashboard() {
     const watchlist = [
   {
     name: "NVIDIA",
-    price: "$182.32",
+    price: "182",
     change: "+2.31%",
   },
   {
     name: "Apple",
-    price: "$211.87",
+    price: "211",
     change: "-0.54%",
   },
   {
     name: "Microsoft",
-    price: "$498.41",
+    price: "498",
     change: "+1.02%",
   },
 ];
@@ -26,42 +26,20 @@ function Dashboard() {
        
        <Navbar />
 
-      <div className="px-8 pt-8">
-        <h1 className="text-4xl font-bold text-slate-800">
-          Stocks App Advisor
-        </h1>
-      </div>
+      
 
       
       <div className="px-8 mt-8">
         <div className="flex gap-3">
           <input
             type="text"
-            placeholder="Search ticker (AAPL, NVDA, IBM...)"
+            placeholder=""
             className="flex-1 p-4 rounded-xl border border-slate-300 bg-white shadow-sm"
           />
 
           <button className="px-6 bg-blue-600 text-white rounded-xl hover:bg-blue-700">
             Search
           </button>
-        </div>
-      </div>
-
-
-      <div className="px-8 mt-10">
-        <h2 className="text-2xl font-semibold text-slate-800">
-          Popular Stocks
-        </h2>
-
-        <div className="flex flex-wrap gap-3 mt-4">
-          {["AAPL", "NVDA", "MSFT", "GOOGL", "IBM"].map((stock) => (
-            <button
-              key={stock}
-              className="bg-white px-4 py-2 rounded-xl shadow hover:shadow-md"
-            >
-              {stock}
-            </button>
-          ))}
         </div>
       </div>
 
